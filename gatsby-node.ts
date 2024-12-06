@@ -2,6 +2,7 @@ import path from 'path';
 import { GatsbyNode } from 'gatsby';
 import { createFilePath } from 'gatsby-source-filesystem';
 
+// 카테고리 페이지를 생성하는 함수
 export const createPages: GatsbyNode['createPages'] = async ({
   graphql,
   actions,
@@ -9,7 +10,10 @@ export const createPages: GatsbyNode['createPages'] = async ({
   const { createPage } = actions;
   const result = await graphql(`
     query GetPages {
-      allMdx(sort: { frontmatter: { date: DESC } }, limit: 1000) {
+      allMdx(
+        sort: { frontmatter: { date: DESC } }
+        filter: { frontmatter: { slug: { ne: "resume" } } }
+      ) {
         nodes {
           id
           frontmatter {
@@ -50,6 +54,7 @@ export const createPages: GatsbyNode['createPages'] = async ({
   });
 };
 
+// node에 field를 추가하는 이벤트
 export const onCreateNode: GatsbyNode['onCreateNode'] = ({
   node,
   actions,

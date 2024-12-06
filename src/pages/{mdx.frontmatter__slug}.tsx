@@ -189,7 +189,10 @@ export const pageQuery = graphql`
         slug
       }
     }
-    allMdx(sort: { frontmatter: { date: DESC } }, limit: 1000) {
+    allMdx(
+      sort: { frontmatter: { date: DESC } }
+      filter: { frontmatter: { slug: { ne: "resume" } } }
+    ) {
       nodes {
         id
         frontmatter {

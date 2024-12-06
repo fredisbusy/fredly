@@ -8,7 +8,7 @@ const config: GatsbyConfig = {
 편리한 세상으로 나아가기 위해 고민하고 개발합니다.
 `,
     siteUrl: 'https://suitee.me',
-    resumeUrl: 'http://resume.suitee.me',
+    resumeUrl: '/resume',
     email: 'woosiks.io@gmail.com',
     social: {
       instagram: 'yoon.homme',
@@ -61,6 +61,13 @@ const config: GatsbyConfig = {
     ],
   },
   plugins: [
+    {
+      resolve: 'gatsby-source-filesystem',
+      options: {
+        path: `${__dirname}/content/resume`,
+        name: 'resume',
+      },
+    },
     {
       resolve: 'gatsby-source-filesystem',
       options: {

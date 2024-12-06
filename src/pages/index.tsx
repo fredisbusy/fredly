@@ -66,7 +66,10 @@ export const pageQuery = graphql`
         }
       }
     }
-    allMdx(sort: { frontmatter: { date: DESC } }) {
+    allMdx(
+    sort: {frontmatter: {date: DESC}}
+    filter: {frontmatter: {slug: {ne: "resume"}}}
+    ) {
       nodes {
         frontmatter {
           slug
