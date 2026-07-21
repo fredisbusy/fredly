@@ -2,17 +2,18 @@
 import Layout from './Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { SITE_DESCRIPTION } from '@/consts';
+import { SITE_DESCRIPTION, SITE_URL } from '@/consts';
 
 // About 페이지의 기본 메타데이터
 const title = `Introduction`;
 const description = SITE_DESCRIPTION;
+const canonical = new URL('/about/', SITE_URL).toString();
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} canonical={canonical}>
   <Header />
   
-  <main id="main-content" class="about-layout">
+  <main id="main-content" class="about-layout" tabindex="-1">
     <div class="content-wrapper">
       <div class="about-container">
         <slot />
@@ -31,38 +32,21 @@ const description = SITE_DESCRIPTION;
   
   .about-container {
     position: relative;
-    background: #fff;
-    color: #333;
+    background: var(--surface-reading);
+    color: var(--text-reading);
     max-width: 800px;
     margin: 2rem auto;
     padding: 3rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-on-reading);
+    border-radius: 12px;
+    box-shadow: var(--shadow-raised);
     overflow: hidden;
   }
   
   /* 코너 장식 요소 */
   .about-container::before,
   .about-container::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 0;
-    z-index: 5;
-  }
-  
-  .about-container::before {
-    top: 0;
-    left: 0;
-    border-right: 20px solid transparent;
-    border-top: 20px solid rgb(33, 36, 45);
-  }
-  
-  .about-container::after {
-    bottom: 0;
-    right: 0;
-    border-bottom: 20px solid rgb(33, 36, 45);
-    border-left: 20px solid transparent;
+    content: none;
   }
   
   /* About 페이지 전용 타이포그래피 */
@@ -71,8 +55,8 @@ const description = SITE_DESCRIPTION;
     font-weight: 700;
     line-height: 1.4;
     margin: 0 0 1rem;
-    color: #333;
-    border-bottom: 3px solid #0c9ee4;
+    color: var(--text-reading);
+    border-bottom: 3px solid var(--signal-info-on-reading);
     padding-bottom: 0.5rem;
   }
   
@@ -82,7 +66,7 @@ const description = SITE_DESCRIPTION;
     padding: 0.5rem 0 0.5rem 1.2rem;
     font-size: 1.8rem;
     font-weight: 700;
-    color: #333;
+    color: var(--text-reading);
   }
   
   .about-container :global(h2)::before {
@@ -94,33 +78,44 @@ const description = SITE_DESCRIPTION;
     width: 5px;
     height: 100%;
     border-radius: 5px;
-    background: linear-gradient(135deg, #0c9ee4 0%, #20a8ea 100%);
+    background: linear-gradient(
+      180deg,
+      var(--signal-info-on-reading),
+      var(--signal-skill-on-reading)
+    );
   }
   
   .about-container :global(h3) {
     font-size: 1.4rem;
     font-weight: 600;
     margin: 1.5rem 0 0.8rem;
-    color: #444;
+    color: var(--text-reading);
   }
   
   .about-container :global(p) {
     font-size: 1.1rem;
     line-height: 1.7;
     margin-bottom: 0.8em;
-    color: #555;
+    color: var(--text-muted-reading);
   }
   
   .about-container :global(a) {
-    color: #0c9ee4;
-    text-decoration: none;
+    color: var(--link-on-reading);
+    text-decoration: underline;
+    text-decoration-color: rgb(0 105 92 / 36%);
+    text-underline-offset: 0.18em;
     font-weight: 500;
     transition: all 0.2s ease;
   }
   
   .about-container :global(a:hover) {
     text-decoration: underline;
-    color: #20a8ea;
+    color: var(--link-on-reading-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .about-container :global(a:focus-visible) {
+    outline-color: var(--focus-on-reading);
   }
   
   .about-container :global(ul) {
@@ -135,7 +130,7 @@ const description = SITE_DESCRIPTION;
     margin: 0.2em 0;
     font-size: 1.05rem;
     line-height: 1.6;
-    color: #555;
+    color: var(--text-muted-reading);
   }
   
   .about-container :global(li::before) {
@@ -145,26 +140,26 @@ const description = SITE_DESCRIPTION;
     top: 0.8rem;
     width: 6px;
     height: 6px;
-    background: #0c9ee4;
+    background: var(--signal-success-on-reading);
     border-radius: 50%;
   }
   
   .about-container :global(strong) {
     font-weight: 700;
-    color: #333;
+    color: var(--text-reading);
   }
   
   .about-container :global(em) {
     font-style: italic;
-    color: #666;
+    color: var(--text-muted-reading);
   }
   
   .about-container :global(code) {
-    background: #f1f3f4;
-    color: #e74c3c;
+    background: #f3e8f8;
+    color: var(--signal-skill-on-reading);
     padding: 0.2rem 0.4rem;
     border-radius: 4px;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
     font-weight: 500;
   }
@@ -172,15 +167,16 @@ const description = SITE_DESCRIPTION;
   .about-container :global(blockquote) {
     margin: 2rem 0;
     padding: 1.5rem;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-left: 4px solid #0c9ee4;
+    color: var(--text-muted-reading);
+    background: var(--callout-quote-bg);
+    border-left: 4px solid var(--link-on-reading);
     border-radius: 0 8px 8px 0;
     font-style: italic;
   }
   
   .about-container :global(blockquote p) {
     margin: 0;
-    color: #666;
+    color: var(--text-muted-reading);
   }
   
   /* 프로필 섹션 스타일 */
@@ -188,7 +184,7 @@ const description = SITE_DESCRIPTION;
     text-align: center;
     margin-bottom: 3rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--border-on-reading);
   }
   
   .about-container :global(.profile-image) {
@@ -198,14 +194,14 @@ const description = SITE_DESCRIPTION;
     object-fit: cover;
     margin: 0 auto 1.5rem;
     display: block;
-    border: 4px solid #0c9ee4;
-    box-shadow: 0 4px 12px rgba(12, 158, 228, 0.2);
+    border: 4px solid var(--accent-on-dark);
+    box-shadow: 0 8px 24px rgb(0 105 92 / 18%);
   }
   
   .about-container :global(.greeting) {
     font-size: 2.2rem;
     font-weight: 600;
-    color: #333;
+    color: var(--text-reading);
     margin: 0;
     border: none;
     padding: 0;
@@ -214,19 +210,19 @@ const description = SITE_DESCRIPTION;
   .about-container :global(.contact-email) {
     font-size: 1.1rem;
     margin: 1rem 0 0 0;
-    color: #666;
+    color: var(--text-muted-reading);
   }
   
   .about-container :global(.contact-email a) {
-    color: #0c9ee4;
-    text-decoration: none;
+    color: var(--link-on-reading);
+    text-decoration: underline;
     font-weight: 500;
     transition: all 0.2s ease;
   }
   
   .about-container :global(.contact-email a:hover) {
     text-decoration: underline;
-    color: #20a8ea;
+    color: var(--link-on-reading-hover);
   }
   
   /* 반응형 디자인 */

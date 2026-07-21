@@ -49,8 +49,8 @@ if (post.data.heroImage) {
   // (BlogPost 내부 로직이 있으므로 undefined로 둠 -> BlogPost가 post.data.heroImage를 씀)
   ogImage = undefined;
 } else {
-  // heroImage가 없으면 기본 ogp.png 사용 (성능 이슈로 동적 생성 임시 중단)
-  ogImage = '/images/ogp.png';
+  // heroImage가 없으면 브랜드 기본 OGP 사용
+  ogImage = '/images/ogp-large.png';
 }
 ---
 

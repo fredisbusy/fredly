@@ -57,7 +57,7 @@ const alternates = [
   
   <div class="content-wrapper">
     <div class="layout-content">
-      <main class="main-wrapper">
+      <main id="main-content" class="main-wrapper" tabindex="-1">
         
         <!-- 카테고리 제목 (Gatsby 원본 스타일) -->
         <h1 class="category-heading">{categoryName}</h1>
@@ -86,7 +86,7 @@ const alternates = [
   .category-heading {
     margin: 0.5em 0 0.8em;
     font-size: 32px;
-    color: #fff;
+    color: var(--text-on-dark);
     font-weight: 700;
     line-height: 44px;
     letter-spacing: 1px;
@@ -97,7 +97,7 @@ const alternates = [
   .no-posts {
     padding: 4rem 0;
     text-align: center;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted-on-dark);
     font-size: 1.1rem;
   }
   

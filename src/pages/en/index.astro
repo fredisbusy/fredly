@@ -5,12 +5,12 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Bio from '@/components/Bio.astro';
 import PostCard from '@/components/PostCard.astro';
-import { SITE_DESCRIPTION, SITE_URL } from '@/consts';
+import { SITE_DESCRIPTION_EN, SITE_URL } from '@/consts';
 import { sortByDate } from '@/utils/date';
 import { getLocalizedPostList } from '@/utils/translation-map.util';
 
 const posts = await getCollection('blog');
-const enFirstPosts = getLocalizedPostList(posts, 'en');
+const enFirstPosts = getLocalizedPostList(posts, 'en', { strict: true });
 const sortedPosts = sortByDate(enFirstPosts);
 
 const canonical = new URL('/en/', SITE_URL).toString();
@@ -21,18 +21,19 @@ const alternates = [
 ];
 ---
 
-<Layout title="The Gradient of Logic" description={SITE_DESCRIPTION} canonical={canonical} lang="en" alternates={alternates}>
+<Layout title="The Gradient of Logic" description={SITE_DESCRIPTION_EN} canonical={canonical} lang="en" alternates={alternates}>
   <Header />
 
   <div class="content-wrapper">
     <div class="layout-content">
-      <main class="main-wrapper">
+      <main id="main-content" class="main-wrapper" tabindex="-1">
+        <h1 class="visually-hidden">The Gradient of Logic — by Fred</h1>
         {sortedPosts.map((post) => (
           <PostCard post={post} />
         ))}
       </main>
       
-      <Bio />
+      <Bio locale="en" />
     </div>
   </div>
   

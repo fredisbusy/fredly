@@ -61,7 +61,7 @@ if (translationKey) {
     alternates.push({ hreflang: altLocale, href: new URL(altPath, SITE_URL).toString() });
   }
 
-  const xDefault = alternates.find((alt) => alt.hreflang === 'en') || alternates[0];
+  const xDefault = alternates.find((alt) => alt.hreflang === 'ko') || alternates[0];
   if (xDefault) {
     alternates.push({ hreflang: 'x-default', href: xDefault.href });
   }
@@ -71,7 +71,7 @@ if (translationKey) {
 <Layout title={title} description={seoDescription} image={finalOgImage} canonical={postUrl} type="article" lang={locale} alternates={alternates}>
   <Header />
   
-  <main id="main-content" class="blog-post-layout">
+  <main id="main-content" class="blog-post-layout" tabindex="-1">
     <div class="content-wrapper">
       <div class="content-grid">
         <!-- 메인 콘텐츠 -->
@@ -92,8 +92,11 @@ if (translationKey) {
               <time datetime={postDateValue.toISOString()} class="post-date">
                 {postDate}
               </time>
-              <span class="read-time" aria-label={`예상 읽기 시간 ${estimatedReadTime}분`}>
-                📖 {estimatedReadTime}분 읽기
+              <span
+                class="read-time"
+                aria-label={locale === 'en' ? `Estimated reading time ${estimatedReadTime} minutes` : `예상 읽기 시간 ${estimatedReadTime}분`}
+              >
+                📖 {locale === 'en' ? `${estimatedReadTime} min read` : `${estimatedReadTime}분 읽기`}
               </span>
             </div>
             
@@ -109,8 +112,8 @@ if (translationKey) {
           </div>
           
           <!-- Giscus 댓글 시스템 -->
-          <aside class="post-aside">
-            <Giscus />
+          <aside class="post-aside" aria-label={locale === 'en' ? 'Comments' : '댓글'}>
+            <Giscus lang={locale} />
           </aside>
           
           <!-- 포스트 네비게이션 (RelatedPosts 역할) -->
@@ -138,7 +141,7 @@ if (translationKey) {
   .content-grid {
     display: flex;
     align-items: flex-start;
-    gap: 3rem;
+    gap: 2.5rem;
     margin-top: 2em; /* Gatsby의 Content margin-top과 유사 */
   }
   
@@ -150,11 +153,13 @@ if (translationKey) {
 
   .post-content-main {
     position: relative;
-    background: #fff;
+    background: var(--surface-reading);
     overflow: hidden;
     font-size: 16px;
-    color: #333;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+    color: var(--text-reading);
+    border: 1px solid var(--border-on-reading);
+    border-radius: 12px;
+    box-shadow: var(--shadow-raised);
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
@@ -162,36 +167,17 @@ if (translationKey) {
   
   .post-content-main::before,
   .post-content-main::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 0;
-    z-index: 5;
-  }
-  
-  .post-content-main::before {
-    top: 0;
-    left: 0;
-    border-right: 20px solid transparent;
-    border-top: 20px solid var(--color-bg);
-  }
-  
-  .post-content-main::after {
-    bottom: 0;
-    right: 0;
-    border-bottom: 20px solid var(--color-bg);
-    border-left: 20px solid transparent;
+    content: none;
   }
   
   /* 히어로 이미지 (심플 + 그리드 패턴 스타일) */
   .hero-image {
     position: relative;
-    background-color: #F8FAFC; /* 기본 배경색 */
-    /* 세련된 그리드 패턴 추가 */
+    background-color: var(--surface-reading-subtle);
     background-image: 
-      linear-gradient(#e2e8f0 1px, transparent 1px),
-      linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
-    background-size: 40px 40px; /* 그리드 크기 */
+      linear-gradient(rgb(137 221 255 / 12%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(137 221 255 / 12%) 1px, transparent 1px);
+    background-size: 40px 40px;
     background-position: center center;
     
     text-align: center;
@@ -210,11 +196,26 @@ if (translationKey) {
     position: absolute;
     width: 140px;
     height: 140px;
-    background: var(--color-primary);
+    background: linear-gradient(135deg, var(--palette-fredly-blue), var(--palette-fredly-purple));
     filter: blur(60px);
     opacity: 0.15;
     border-radius: 50%;
     z-index: 0;
+  }
+
+  .hero-image::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    content: '';
+    background: linear-gradient(
+      90deg,
+      var(--palette-fredly-blue) 0 20%,
+      var(--palette-fredly-green) 20% 40%,
+      var(--palette-fredly-yellow) 40% 60%,
+      var(--palette-fredly-purple) 60% 80%,
+      var(--palette-fredly-coral) 80% 100%
+    );
   }
 
   /* 트위모지 이미지는 빛 위로 올라오게 */
@@ -240,13 +241,13 @@ if (translationKey) {
   }
   
   .post-date {
-    color: #999;
+    color: var(--text-muted-reading);
     font-size: 0.9rem;
     font-weight: 500;
   }
   
   .read-time {
-    color: #999;
+    color: var(--text-muted-reading);
     font-size: 0.85rem;
     display: flex;
     align-items: center;
@@ -266,13 +267,14 @@ if (translationKey) {
     font-weight: 700;
     line-height: 1.5;
     margin: 0.1rem 0 0.3rem;
-    color: #333;
+    color: var(--text-reading);
     word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   
   .post-description {
     font-size: 1.1rem;
-    color: #666;
+    color: var(--text-muted-reading);
     line-height: 1.6;
     margin: 0;
     font-style: italic;
@@ -300,7 +302,7 @@ if (translationKey) {
   /* Prose 스타일링 - Gatsby 원본 스타일 */
   .prose {
     max-width: none;
-    color: #333;
+    color: var(--text-reading);
     line-height: 1.9;
     font-size: 16px;
     margin: 1.5em 0 1em; /* Gatsby와 동일 */
@@ -317,7 +319,7 @@ if (translationKey) {
   .prose :global(h4),
   .prose :global(h5),
   .prose :global(h6) {
-    color: #333;
+    color: var(--text-reading);
     font-weight: 700;
     line-height: 1.5;
     scroll-margin-top: 5rem;
@@ -339,7 +341,11 @@ if (translationKey) {
     width: 5px;
     height: 100%;
     border-radius: 5px;
-    background: linear-gradient(0deg, #ffa649 0%, #ffa649 50%, #f7645b 50%, #f7645b 100%);
+    background: linear-gradient(
+      180deg,
+      var(--signal-info-on-reading),
+      var(--signal-skill-on-reading)
+    );
   }
   
   .prose :global(h3) { 
@@ -358,20 +364,69 @@ if (translationKey) {
   }
   
   .prose :global(a) {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: all 0.2s ease;
+    color: var(--link-on-reading);
+    text-decoration: underline;
+    text-decoration-color: rgb(0 105 92 / 36%);
+    text-underline-offset: 0.18em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
   }
   
   .prose :global(a:hover) {
-    text-decoration: underline;
+    color: var(--link-on-reading-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .prose :global(a:focus-visible) {
+    outline-color: var(--focus-on-reading);
   }
   
   .prose :global(blockquote) {
     margin: 2.3em 0; /* Gatsby와 동일: em 단위 */
     font-style: italic;
-    background: var(--color-bg-tertiary);
+    color: var(--text-muted-reading);
+    background: var(--callout-quote-bg);
+    border-left-color: var(--link-on-reading);
     padding: 1em; /* Gatsby와 동일: em 단위 */
+  }
+
+  .prose :global(.callout) {
+    --callout-accent: var(--signal-info-on-reading);
+    --callout-background: var(--callout-info-bg);
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    color: var(--text-reading);
+    background: var(--callout-background);
+    border: 1px solid color-mix(in srgb, var(--callout-accent) 24%, transparent);
+    border-left: 4px solid var(--callout-accent);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .prose :global(.callout[data-tone='success']) {
+    --callout-accent: var(--signal-success-on-reading);
+    --callout-background: var(--callout-success-bg);
+  }
+
+  .prose :global(.callout[data-tone='warning']) {
+    --callout-accent: var(--signal-warning-on-reading);
+    --callout-background: var(--callout-warning-bg);
+  }
+
+  .prose :global(.callout[data-tone='danger']) {
+    --callout-accent: var(--signal-emphasis-on-reading);
+    --callout-background: var(--callout-danger-bg);
+  }
+
+  .prose :global(.callout[data-tone='special']) {
+    --callout-accent: var(--signal-skill-on-reading);
+    --callout-background: #f3e8f8;
+  }
+
+  .prose :global(.callout > :first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(.callout > :last-child) {
+    margin-bottom: 0;
   }
   
   .prose :global(blockquote p) {
@@ -382,7 +437,7 @@ if (translationKey) {
     display: block;
     margin: 2em 0; /* Gatsby와 동일 */
     border: none;
-    border-top: dotted 3px #e1eaf3; /* Gatsby와 동일 */
+    border-top: dotted 3px var(--border-on-reading);
   }
   
   .prose :global(strong) {
@@ -398,22 +453,24 @@ if (translationKey) {
   }
   
   .prose :global(code) {
-    background: #f1f3f4;
-    color: #e74c3c;
+    background: #f3e8f8;
+    color: var(--signal-skill-on-reading);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
     font-weight: 500;
   }
   
   .prose :global(pre) {
-    background: #2d3748 !important;
+    background: var(--surface-header);
+    border: 1px solid rgb(137 221 255 / 28%);
     border-radius: 8px;
     padding: 1.5rem;
     margin: 2rem 0;
     overflow-x: auto;
     line-height: 1.6;
+    box-shadow: inset 3px 0 0 var(--palette-fredly-cyan), 0 10px 24px rgb(24 35 41 / 16%);
   }
   
   .prose :global(pre code) {
@@ -478,7 +535,7 @@ if (translationKey) {
     width: 25px;
     height: 25px;
     border-radius: 50%;
-    background: var(--color-highlight);
+    background: var(--signal-skill-on-reading);
     color: #fff;
     font-weight: 700;
     font-size: 14px;
@@ -510,7 +567,7 @@ if (translationKey) {
   }
   
   .prose :global(th) {
-    background-color: var(--color-highlight);
+    background-color: var(--signal-info-on-reading);
     color: #fff;
     padding: 10px 12px; /* Gatsby와 동일 */
     text-align: center;
@@ -526,8 +583,8 @@ if (translationKey) {
   }
   
   .prose :global(td) {
-    background-color: var(--color-bg-tertiary);
-    color: var(--color-bg-secondary);
+    background-color: var(--surface-reading-subtle);
+    color: var(--text-reading);
     padding: 10px 12px; /* Gatsby와 동일 */
   }
   
@@ -574,6 +631,10 @@ if (translationKey) {
     /* Gatsby와 동일: 작은 화면에서 화면 전체 사용 */
     .post-content-main {
       margin: 0; /* content-wrapper의 padding이 없으므로 음수 마진 불필요 */
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
     
     /* Gatsby와 동일: 작은 화면에서 ::before, ::after 제거 */

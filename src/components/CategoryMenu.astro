@@ -3,20 +3,27 @@ import { CATEGORIES } from '@/consts';
 import type { Category } from '@/consts';
 
 const currentPath = Astro.url.pathname;
+const isEnglish = currentPath === '/en' || currentPath.startsWith('/en/');
+const navigationLabel = isEnglish ? 'Category navigation' : '카테고리 네비게이션';
 
 // 현재 활성 카테고리 확인
 function isActiveCategory(category: Category): boolean {
-  return currentPath.startsWith(`/category/${category.slug}`);
+  const categoryPath = `${isEnglish ? '/en' : ''}/category/${category.slug}`;
+  return currentPath === categoryPath || currentPath.startsWith(`${categoryPath}/`);
+}
+
+function getCategoryLink(category: Category): string {
+  return isEnglish ? `/en/category/${category.slug}/` : category.link;
 }
 ---
 
-<nav class="category-menu" aria-label="카테고리 네비게이션">
+<nav class="category-menu" aria-label={navigationLabel}>
   <ul class="category-list">
     <!-- 카테고리 목록 -->
     {CATEGORIES.map((category) => (
       <li class="category-item">
         <a 
-          href={category.link}
+          href={getCategoryLink(category)}
           class={`category-link ${isActiveCategory(category) ? 'active' : ''}`}
           aria-current={isActiveCategory(category) ? 'page' : undefined}
         >
@@ -50,10 +57,11 @@ function isActiveCategory(category: Category): boolean {
     display: flex;
     flex-wrap: nowrap;
     list-style: none;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
     gap: 24px;
     align-items: center;
+    width: max-content;
   }
   
   .category-item {
@@ -63,17 +71,30 @@ function isActiveCategory(category: Category): boolean {
   }
   
   .category-link {
-    display: block;
-    color: rgba(255, 255, 255);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-muted-on-dark);
     text-decoration: none;
     padding: 8px 0;
+    border-radius: 4px;
     transition: color 0.2s ease;
     position: relative;
   }
   
-  .category-link:hover,
-  .category-link.active {
-    color: white;
+  .category-link:hover {
+    color: var(--text-on-dark);
+    text-decoration: none;
+  }
+
+  .category-link.active,
+  .category-link:focus-visible {
+    color: var(--accent-on-dark);
+  }
+
+  .category-link:focus-visible {
+    outline: 2px solid var(--focus-on-dark);
+    outline-offset: 3px;
   }
   
   .category-name {
@@ -91,31 +112,34 @@ function isActiveCategory(category: Category): boolean {
     left: 0;
     width: 0;
     height: 2px;
-    background-color: white;
+    background-color: var(--accent-on-dark);
     transition: width 0.3s ease;
   }
   
   .category-link:hover::after,
-  .category-link.active::after {
+  .category-link.active::after,
+  .category-link:focus-visible::after {
     width: 100%;
   }
 
   /* 기존 Active 스타일 제거 및 재정의 */
   .category-item.active .category-name,
   .category-link.active .category-name {
-    color: white;
+    color: var(--accent-on-dark);
   }
   
   @media screen and (max-width: 500px) { /* theme.responsive.small */
     .category-menu {
       width: 100%;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 0;
       margin: 0;
     }
     
     .category-list {
-      gap: 16px;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
     }
     
     .category-item {
@@ -124,7 +148,14 @@ function isActiveCategory(category: Category): boolean {
     }
     
     .category-name {
-      font-size: 14px;
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category-link,
+    .category-link::after {
+      transition: none;
     }
   }
 </style>

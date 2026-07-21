@@ -48,7 +48,8 @@ const alternates = [
   
   <div class="content-wrapper">
     <div class="layout-content">
-      <main class="main-wrapper">
+      <main id="main-content" class="main-wrapper" tabindex="-1">
+        <h1 class="visually-hidden">The Gradient of Logic — by Fred</h1>
         {sortedPosts.map((post) => (
           <PostCard post={post} />
         ))}

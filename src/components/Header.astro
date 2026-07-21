@@ -5,13 +5,19 @@ import CategoryMenu from './CategoryMenu.astro';
 
 export interface Props extends HeaderProps {}
 
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const homePath = isEnglish ? '/en/' : '/';
+const homeLabel = isEnglish
+  ? `Go to the ${SITE_TITLE} homepage`
+  : `${SITE_TITLE} 홈페이지로 이동`;
+
 ---
 
 <header class="header">
   <div class="header-inner">
     <div class="container">
-      <a href="/" class="logo-link" aria-label={`${SITE_TITLE} 홈페이지로 이동`}>
-        <span class="logo">{SITE_TITLE}</span>
+      <a href={homePath} class="logo-link" aria-label={homeLabel}>
+        <span class="logo">by <span class="logo-accent">Fred</span></span>
       </a>
       <CategoryMenu />
     </div>
@@ -20,9 +26,10 @@ export interface Props extends HeaderProps {}
 
 <style>
   .header {
-    background: var(--color-header-bg);
+    background: var(--surface-header);
     width: 100%;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid var(--border-on-dark);
+    box-shadow: 0 12px 32px rgba(0, 18, 20, 0.24);
   }
   
   .header-inner {
@@ -44,16 +51,37 @@ export interface Props extends HeaderProps {}
     height: 60px;
     text-decoration: none;
     margin-right: 30px;
+    border-radius: 4px;
+    transition: color 0.2s ease;
+  }
+
+  .logo-link:hover {
+    text-decoration: none;
+  }
+
+  .logo-link:focus-visible {
+    outline: 2px solid var(--focus-on-dark);
+    outline-offset: 3px;
   }
   
   .logo {
     display: block;
-    color: #fff;
+    color: var(--text-on-dark);
     font-size: 2rem;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.04em;
     white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  .logo-link:hover .logo,
+  .logo-link:focus-visible .logo {
+    color: var(--text-on-dark);
+  }
+
+  .logo-accent {
+    color: var(--accent-on-dark);
   }
   
   @media screen and (max-width: 500px) {
@@ -70,6 +98,13 @@ export interface Props extends HeaderProps {}
     .logo {
       margin: 0 auto;
       font-size: 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-link,
+    .logo {
+      transition: none;
     }
   }
 </style>

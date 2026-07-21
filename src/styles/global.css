@@ -6,16 +6,75 @@
 }
 
 :root {
-  /* Colors */
-  --color-bg: rgb(33, 36, 45);
-  --color-bg-secondary: #313746; /* blackLight */
-  --color-bg-tertiary: #f1f4f7; /* whitesmoke */
-  --color-text: #ffffff;
-  --color-text-muted: #727d86; /* gray */
-  --color-primary: #0c9ee4;
-  --color-header-bg: #3b71da;
-  --color-highlight: #20a8ea;
-  --color-border: rgba(255, 255, 255, 0.1);
+  /* Primitive palette: Midnight Teal */
+  --palette-slate-975: #182329;
+  --palette-slate-950: #263238;
+  --palette-slate-900: #303e44;
+  --palette-slate-850: #3a4b52;
+  --palette-paper: #fafcfc;
+  --palette-paper-subtle: #f1f5f5;
+  --palette-ink: #263238;
+  --palette-ink-muted: #526168;
+  --palette-ink-on-dark: #eeffff;
+  --palette-muted-on-dark: #b0bec5;
+  --palette-teal-300: #80cbc4;
+  --palette-teal-700: #00796b;
+  --palette-teal-800: #00695c;
+  --palette-border-light: #d5dee1;
+  --palette-fredly-green: #c3e88d;
+  --palette-fredly-cyan: #89ddff;
+  --palette-fredly-blue: #82aaff;
+  --palette-fredly-purple: #c792ea;
+  --palette-fredly-yellow: #ffcb6b;
+  --palette-fredly-orange: #f78c6c;
+  --palette-fredly-coral: #f07178;
+
+  /* Semantic palette */
+  --surface-page: var(--palette-slate-975);
+  --surface-header: var(--palette-slate-950);
+  --surface-raised: var(--palette-slate-900);
+  --surface-interactive: var(--palette-slate-850);
+  --surface-reading: var(--palette-paper);
+  --surface-reading-subtle: var(--palette-paper-subtle);
+  --text-on-dark: var(--palette-ink-on-dark);
+  --text-muted-on-dark: var(--palette-muted-on-dark);
+  --text-reading: var(--palette-ink);
+  --text-muted-reading: var(--palette-ink-muted);
+  --accent-on-dark: var(--palette-teal-300);
+  --link-on-reading: var(--palette-teal-800);
+  --link-on-reading-hover: #004d40;
+  --focus-on-dark: var(--palette-teal-300);
+  --focus-on-reading: var(--palette-teal-700);
+  --border-on-dark: rgb(238 255 255 / 16%);
+  --border-on-reading: var(--palette-border-light);
+  --shadow-raised: 0 18px 45px rgb(4 12 16 / 28%);
+  --signal-success-on-dark: var(--palette-fredly-green);
+  --signal-info-on-dark: var(--palette-fredly-blue);
+  --signal-syntax-on-dark: var(--palette-fredly-cyan);
+  --signal-skill-on-dark: var(--palette-fredly-purple);
+  --signal-warning-on-dark: var(--palette-fredly-yellow);
+  --signal-emphasis-on-dark: var(--palette-fredly-coral);
+  --signal-success-on-reading: #3f6212;
+  --signal-info-on-reading: #2457a6;
+  --signal-skill-on-reading: #6b3a88;
+  --signal-warning-on-reading: #8a4b08;
+  --signal-emphasis-on-reading: #9f2940;
+  --callout-info-bg: #ecf2fc;
+  --callout-success-bg: #f3faef;
+  --callout-warning-bg: #fbf6eb;
+  --callout-danger-bg: #f9ebec;
+  --callout-quote-bg: #ebf6f5;
+
+  /* Backward-compatible aliases while components migrate */
+  --color-bg: var(--surface-page);
+  --color-bg-secondary: var(--surface-raised);
+  --color-bg-tertiary: var(--surface-reading-subtle);
+  --color-text: var(--text-on-dark);
+  --color-text-muted: var(--text-muted-on-dark);
+  --color-primary: var(--accent-on-dark);
+  --color-header-bg: var(--surface-header);
+  --color-highlight: var(--palette-teal-700);
+  --color-border: var(--border-on-dark);
 
   /* Sizes */
   --max-width: 1100px;
@@ -29,14 +88,24 @@ html {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--surface-page);
+  color: var(--text-on-dark);
   line-height: 1.6;
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   padding: 0;
+  background:
+    radial-gradient(circle at 18% -15%, rgb(137 221 255 / 9%), transparent 30rem),
+    radial-gradient(circle at 82% -20%, rgb(199 146 234 / 7%), transparent 32rem),
+    var(--surface-page);
+}
+
+::selection {
+  background: var(--accent-on-dark);
+  color: var(--palette-slate-975);
 }
 
 /* Typography */
@@ -77,13 +146,24 @@ p {
 
 /* Links */
 a {
-  color: var(--color-primary);
+  color: var(--accent-on-dark);
   text-decoration: none;
-  transition: color 0.2s ease;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 a:hover {
   text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-on-dark);
+  outline-offset: 3px;
+}
+
+main[tabindex='-1']:focus {
+  outline: none;
 }
 
 /* Lists */
@@ -95,10 +175,10 @@ ol {
 
 /* Code */
 code {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(0 0 0 / 28%);
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
 
@@ -118,12 +198,12 @@ pre code {
 
 /* Blockquotes */
 blockquote {
-  border-left: 4px solid var(--color-primary);
+  border-left: 4px solid var(--accent-on-dark);
   padding-left: 1rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: #ccc;
-  background: rgba(12, 158, 228, 0.05); /* var(--color-primary) with opacity */
+  color: var(--text-muted-on-dark);
+  background: rgb(128 203 196 / 8%);
   padding: 1rem 1rem 1rem 2rem;
   border-radius: 0 8px 8px 0;
 }
@@ -197,7 +277,7 @@ th {
   margin: 0 auto;
   padding: 0 var(--side-space);
   box-sizing: border-box;
-  overflow: hidden; /* 콘텐츠 wrapper overflow 방지 */
+  overflow: visible;
 }
 
 @media screen and (max-width: 950px) {
@@ -223,7 +303,7 @@ th {
   align-items: flex-start;
   width: 100%;
   max-width: 100%;
-  overflow: hidden; /* 전체 레이아웃 overflow 방지 */
+  overflow: visible;
 }
 
 @media screen and (max-width: 950px) {
@@ -244,7 +324,7 @@ th {
   max-width: calc(100% - 290px - 40px); /* 최대 width 고정 */
   margin-right: 40px;
   min-height: 70vh; /* 메인페이지와 동일한 최소 높이 보장 */
-  overflow: hidden; /* 내용이 넘칠 때 숨김 */
+  overflow: visible;
   box-sizing: border-box;
   flex-shrink: 0; /* flex에서 축소 방지 */
 }
@@ -255,7 +335,7 @@ th {
     max-width: 100%; /* 최대 width 고정 */
     margin-right: 0;
     min-height: auto; /* 모바일에서는 자연스러운 높이 사용 */
-    overflow: hidden; /* 내용이 넘칠 때 숨김 */
+    overflow: visible;
     box-sizing: border-box;
     flex-shrink: 0; /* flex에서 축소 방지 */
   }
@@ -293,7 +373,7 @@ th {
 .page-description {
   margin: 0;
   font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted-on-dark);
 }
 
 @media (max-width: 768px) {
@@ -344,4 +424,19 @@ th {
 }
 .mb-4 {
   margin-bottom: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

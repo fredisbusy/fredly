@@ -1,9 +1,23 @@
 ---
-import { AUTHOR_NAME, SITE_DESCRIPTION, SOCIAL_LINKS, RESUME_URL, AUTHOR_EMAIL } from '@/consts';
+import {
+  AUTHOR_NAME,
+  SITE_DESCRIPTION,
+  SITE_DESCRIPTION_EN,
+  SOCIAL_LINKS,
+  RESUME_URL,
+  AUTHOR_EMAIL,
+} from '@/consts';
 import IconUser from './icons/IconUser.astro';
 import IconEmail from './icons/IconEmail.astro';
 import IconGithub from './icons/IconGithub.astro';
 import IconLinkedin from './icons/IconLinkedin.astro';
+
+interface Props {
+  locale?: 'ko' | 'en';
+}
+
+const { locale = 'ko' } = Astro.props;
+const description = locale === 'en' ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION;
 ---
 
 <div class="bio-wrapper">
@@ -17,7 +31,7 @@ import IconLinkedin from './icons/IconLinkedin.astro';
   </div>
   <div class="bio-main">
     <div class="bio-text">
-      {SITE_DESCRIPTION.split('\n').map((line: string) => (
+      {description.split('\n').map((line: string) => (
         <p>{line}</p>
       ))}
     </div>
@@ -45,9 +59,10 @@ import IconLinkedin from './icons/IconLinkedin.astro';
     width: 290px;
     padding: 1.5em;
     font-size: 15.5px;
-    background: var(--color-bg-secondary);
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-on-dark);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 18, 20, 0.2);
   }
   
   .bio-header {
@@ -60,6 +75,7 @@ import IconLinkedin from './icons/IconLinkedin.astro';
     width: 70px;
     height: 70px;
     border-radius: 50%;
+    border: 2px solid var(--accent-on-dark);
   }
   
   .bio-name {
@@ -67,7 +83,7 @@ import IconLinkedin from './icons/IconLinkedin.astro';
     font-weight: 700;
     letter-spacing: 1px;
     font-size: 1.3em;
-    color: var(--color-text);
+    color: var(--text-on-dark);
   }
   
   .bio-main {
@@ -75,7 +91,7 @@ import IconLinkedin from './icons/IconLinkedin.astro';
   }
   
   .bio-text {
-    color: var(--color-text);
+    color: var(--text-muted-on-dark);
     font-size: 0.92em;
   }
   
@@ -86,25 +102,40 @@ import IconLinkedin from './icons/IconLinkedin.astro';
   .bio-links {
     margin-top: 1.5em;
     display: flex;
-    color: var(--color-text);
+    gap: 0.25rem;
+    color: var(--text-on-dark);
     text-align: center;
     max-width: 244px;
   }
   
   .bio-link {
-    width: 33.3%;
-    display: block;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     font-weight: 700;
     font-size: 0.9em;
-    line-height: 30px;
-    color: var(--color-text-muted);
+    line-height: 1;
+    color: var(--text-muted-on-dark);
     letter-spacing: 0.5px;
     text-decoration: none;
-    transition: color 0.2s ease;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
   
   .bio-link:hover {
-    color: var(--color-highlight);
+    color: var(--accent-on-dark);
+    background: var(--surface-interactive);
+    text-decoration: none;
+  }
+
+  .bio-link:focus-visible {
+    color: var(--accent-on-dark);
+    background: var(--surface-interactive);
+    outline: 2px solid var(--focus-on-dark);
+    outline-offset: 2px;
   }
   
   @media screen and (max-width: 950px) { /* theme.responsive.large */
@@ -118,6 +149,12 @@ import IconLinkedin from './icons/IconLinkedin.astro';
   @media screen and (max-width: 500px) { /* theme.responsive.small */
     .bio-wrapper {
       padding: 1.3em 1em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio-link {
+      transition: none;
     }
   }
 </style>

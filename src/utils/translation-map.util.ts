@@ -29,14 +29,18 @@ export function buildTranslationMap(posts: BlogEntry[]): Map<string, Partial<Rec
 
 /**
  * targetLocale 기준으로 번역 우선 포스트 목록을 만듭니다.
- * - en 요청: en 우선, 없으면 ko fallback
- * - ko 요청: ko 우선, 없으면 en fallback
+ * strict가 true면 해당 언어로 작성된 포스트만 반환합니다.
  */
-export function getLocalizedPostList(posts: BlogEntry[], targetLocale: BlogLocale): BlogEntry[] {
+export function getLocalizedPostList(
+  posts: BlogEntry[],
+  targetLocale: BlogLocale,
+  options: { strict?: boolean } = {}
+): BlogEntry[] {
   const translationMap = buildTranslationMap(posts);
 
   return [...translationMap.values()]
     .map((entry) => {
+      if (options.strict) return entry[targetLocale];
       if (targetLocale === 'en') return entry.en || entry.ko;
       return entry.ko || entry.en;
     })

@@ -54,17 +54,17 @@ function convertToBlogPost(post: typeof sortedPosts[number]): BlogPost {
 ---
 
 {(prevPost || nextPost) && (
-  <nav class="post-navigation" aria-label="포스트 네비게이션">
+  <nav class="post-navigation" aria-label={currentLocale === 'en' ? 'Post navigation' : '포스트 네비게이션'}>
     {prevPost && (
       <div class="nav-item">
-        <div class="nav-label">이전 포스트</div>
+        <div class="nav-label">{currentLocale === 'en' ? 'Previous post' : '이전 포스트'}</div>
         <PostCard post={convertToBlogPost(prevPost)} />
       </div>
     )}
     
     {nextPost && (
       <div class="nav-item">
-        <div class="nav-label">다음 포스트</div>
+        <div class="nav-label">{currentLocale === 'en' ? 'Next post' : '다음 포스트'}</div>
         <PostCard post={convertToBlogPost(nextPost)} />
       </div>
     )}
@@ -74,9 +74,9 @@ function convertToBlogPost(post: typeof sortedPosts[number]): BlogPost {
 <style>
   .post-navigation {
     margin-top: 0;
-    background: var(--color-bg-tertiary);
+    background: var(--surface-reading-subtle);
     padding: 2em 2.5em;
-    border-top: none;
+    border-top: 1px solid var(--border-on-reading);
   }
   
   .nav-item {
@@ -90,7 +90,7 @@ function convertToBlogPost(post: typeof sortedPosts[number]): BlogPost {
   .nav-label {
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--color-text-muted);
+    color: var(--text-muted-reading);
     margin-bottom: 0.5rem;
   }
   
@@ -102,35 +102,40 @@ function convertToBlogPost(post: typeof sortedPosts[number]): BlogPost {
 
   /* PostCard 스타일 오버라이드 */
   .post-navigation :global(.post-card-link) {
-    color: var(--color-bg);
+    color: var(--text-reading);
     border-radius: 8px;
     padding: 1.2rem;
     transition: all 0.2s ease;
   }
 
-  .post-navigation :global(.post-card-content h3) {
-    color: var(--color-bg);
+  .post-navigation :global(.post-card-content h2) {
+    color: var(--text-reading);
   }
 
   /* 호버 효과 개선: 어두운 배경 대신 밝은 배경과 그림자 활용 */
   .post-navigation :global(.post-card-link:hover) {
-    background: white;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background: var(--surface-reading);
+    box-shadow: 0 10px 24px rgb(38 50 56 / 10%);
     transform: translateY(-2px);
+  }
+
+  .post-navigation :global(.post-card-link:focus-visible) {
+    outline-color: var(--focus-on-reading);
+    background: var(--surface-reading);
   }
 
   /* 이모지 배경 스타일 조정 */
   .post-navigation :global(.post-card-emoji) {
-    background: white;
-    border: 1px solid rgba(0,0,0,0.05);
+    background: var(--surface-reading);
+    border: 1px solid var(--border-on-reading);
   }
 
   .post-navigation :global(.post-card-link:hover .post-card-emoji) {
-    background: var(--color-bg-tertiary);
+    background: var(--surface-reading-subtle);
   }
 
   /* 날짜 텍스트 색상 조정 (필요시) */
   .post-navigation :global(.post-card-content time) {
-    color: var(--color-text-muted);
+    color: var(--text-muted-reading);
   }
 </style>

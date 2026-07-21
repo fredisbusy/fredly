@@ -17,20 +17,31 @@ const currentYear = new Date().getFullYear();
 <style>
   .footer {
     padding: 0.1em 0;
+    color: var(--text-muted-on-dark);
   }
   
   .footer-inner {
     margin-top: 3em;
     text-align: center;
     padding: 1.5em;
-    border-top: solid 1px var(--color-bg-secondary);
-    color: var(--color-text-muted);
+    border-top: solid 1px var(--border-on-dark);
+    color: var(--text-muted-on-dark);
     font-size: 14px;
   }
   
   .footer-inner a {
-    color: var(--color-text-muted);
+    color: var(--accent-on-dark);
     text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-inner a:hover {
+    color: var(--text-on-dark);
+  }
+
+  .footer-inner a:focus-visible {
+    outline: 2px solid var(--focus-on-dark);
+    outline-offset: 3px;
   }
   
   /* Footer는 global.css의 .container 사용 */

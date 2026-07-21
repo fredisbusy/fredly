@@ -13,7 +13,8 @@ const categoryInfo = getCategoryBySlug(category);
 const categoryData = categoryInfo || {
   name: category,
   slug: category,
-  color: '#6d4bf5',
+  background: '#EDE9FE',
+  foreground: '#5B21B6',
   icon: '📝',
   link: `/category/${category}`
 };
@@ -23,14 +24,14 @@ const categoryData = categoryInfo || {
   <a 
     href={categoryData.link} 
     class="category-text"
-    style={`background: ${categoryData.color};`}
+    style={`--category-bg: ${categoryData.background}; --category-fg: ${categoryData.foreground};`}
   >
     {categoryData.name}
   </a>
 ) : (
   <span 
     class="category-text"
-    style={`background: ${categoryData.color};`}
+    style={`--category-bg: ${categoryData.background}; --category-fg: ${categoryData.foreground};`}
   >
     {categoryData.name}
   </span>
@@ -39,13 +40,27 @@ const categoryData = categoryInfo || {
 <style>
   .category-text {
     display: inline-block;
-    padding: 3px 6px;
-    line-height: 1.2;
+    padding: 4px 8px;
+    line-height: 1.25;
     font-size: 12px;
-    border-radius: 2px;
+    border-radius: 999px;
     font-weight: 700;
-    color: #fff;
+    color: var(--category-fg);
+    background: var(--category-bg);
+    border: 1px solid color-mix(in srgb, var(--category-fg) 18%, transparent);
+    box-shadow: inset 3px 0 0 var(--category-fg);
     text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  a.category-text:hover {
+    color: var(--category-fg);
+    text-decoration: underline;
+    border-color: color-mix(in srgb, var(--category-fg) 55%, transparent);
+  }
+
+  a.category-text:focus-visible {
+    outline-color: var(--focus-on-reading);
   }
   
   @media screen and (max-width: 950px) { /* theme.responsive.large */

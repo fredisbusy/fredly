@@ -19,7 +19,7 @@ export function generateSEO(props: Partial<SEOProps> = {}): Required<SEOProps> {
     ? image.startsWith('http')
       ? image
       : `${SITE_URL}${image.startsWith('/') ? image : `/${image}`}`
-    : `${SITE_URL}/images/ogp.png`;
+    : `${SITE_URL}/images/ogp-large.png`;
 
   return {
     title: fullTitle,
@@ -41,7 +41,7 @@ export function generatePageTitle(title?: string): string {
  * Open Graph 이미지 URL 생성
  */
 export function generateOGImageUrl(title?: string): string {
-  if (!title) return `${SITE_URL}/images/ogp.png`;
+  if (!title) return `${SITE_URL}/images/ogp-large.png`;
 
   // 제목이 있으면 동적 OG 이미지 생성 (향후 구현)
   const encodedTitle = encodeURIComponent(title);

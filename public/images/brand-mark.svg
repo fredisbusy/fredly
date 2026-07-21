@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">by Fred</title>
+  <rect width="128" height="128" rx="28" fill="#263238"/>
+  <path d="M38 28h55v18H58v17h30v18H58v28H38z" fill="#80CBC4"/>
+  <circle cx="97" cy="99" r="10" fill="#EEFFFF"/>
+</svg>

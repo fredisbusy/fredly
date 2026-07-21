@@ -31,7 +31,7 @@ const parsedEmoji = twemojiParse(emoji);
   <a href={postPath} class="post-card-link">
     <div class="post-card-emoji" set:html={parsedEmoji}></div>
     <div class="post-card-content">
-      <h3>{title}</h3>
+      <h2>{title}</h2>
       <FormattedDate date={date} />
       {category && <CategoryLabel category={category} />}
     </div>
@@ -40,7 +40,7 @@ const parsedEmoji = twemojiParse(emoji);
 
 <style>
   .post-card-wrapper {
-    border-top: solid 1px var(--color-bg-secondary);
+    border-top: solid 1px var(--border-on-dark);
     width: 100%;
     max-width: 100%;
     overflow: hidden; /* 내용 overflow 방지 */
@@ -54,16 +54,24 @@ const parsedEmoji = twemojiParse(emoji);
     display: flex;
     align-items: flex-start;
     padding: 1.4em 0;
-    color: white;
+    color: var(--text-on-dark);
     text-decoration: none;
-    transition: background 0.2s ease;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
   }
   
-  .post-card-link:hover {
-    background: var(--color-bg-secondary);
+  .post-card-link:hover,
+  .post-card-link:focus-visible {
+    background: var(--surface-interactive);
+    text-decoration: none;
+  }
+
+  .post-card-link:focus-visible {
+    outline: 2px solid var(--focus-on-dark);
+    outline-offset: -2px;
   }
   
   .post-card-emoji {
@@ -72,10 +80,17 @@ const parsedEmoji = twemojiParse(emoji);
     justify-content: center;
     width: 90px;
     height: 90px;
-    background: var(--color-bg-secondary);
-    border-radius: 8px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-on-dark);
+    border-radius: 12px;
     font-size: 50px;
     flex-shrink: 0;
+    transition: border-color 0.2s ease;
+  }
+
+  .post-card-link:hover .post-card-emoji,
+  .post-card-link:focus-visible .post-card-emoji {
+    border-color: var(--accent-on-dark);
   }
   
   .post-card-emoji :global(img) {
@@ -93,18 +108,24 @@ const parsedEmoji = twemojiParse(emoji);
     box-sizing: border-box;
   }
   
-  .post-card-content h3 {
+  .post-card-content h2 {
     font-size: 1.5em;
     font-weight: 700;
     line-height: 1.4;
     margin: 0 0 0.3rem 0;
-    color: white;
+    color: var(--text-on-dark);
     word-wrap: break-word; /* 긴 단어 wrapping */
     overflow-wrap: break-word; /* 현대 브라우저 지원 */
     hyphens: auto; /* 하이픈 자동 삽입 */
     text-overflow: ellipsis; /* 긴 텍스트 생략 표시 */
     white-space: normal; /* 정상적인 줄바꿈 허용 */
     max-width: 100%;
+    transition: color 0.2s ease;
+  }
+
+  .post-card-link:hover h2,
+  .post-card-link:focus-visible h2 {
+    color: var(--accent-on-dark);
   }
   
   .post-card-content :global(time) {
@@ -112,7 +133,7 @@ const parsedEmoji = twemojiParse(emoji);
     margin-bottom: 0.5rem;
     letter-spacing: 0.05em;
     font-size: 0.9em;
-    color: var(--color-text-muted);
+    color: var(--text-muted-on-dark);
   }
   
   @media screen and (max-width: 950px) { /* theme.responsive.large */
@@ -140,7 +161,7 @@ const parsedEmoji = twemojiParse(emoji);
       box-sizing: border-box;
     }
     
-    .post-card-content h3 {
+    .post-card-content h2 {
       font-size: 1.1rem;
       word-wrap: break-word; /* 긴 단어 wrapping */
       overflow-wrap: break-word; /* 현대 브라우저 지원 */
@@ -152,6 +173,14 @@ const parsedEmoji = twemojiParse(emoji);
     
     .post-card-content :global(time) {
       font-size: 0.8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-card-link,
+    .post-card-emoji,
+    .post-card-content h2 {
+      transition: none;
     }
   }
 </style>
