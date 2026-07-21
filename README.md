@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌵 fredly.dev
+# 🌵 byfred.io
 
 **기술과 커뮤니케이션의 힘으로 세상을 바꾸는 개발자의 기술 블로그**
 
@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/version-1.0.1-brightgreen.svg)](https://github.com/suites/fredly-dev)
 [![Made with Astro](https://img.shields.io/badge/Made%20with-Astro-ff5d01.svg)](https://astro.build)
 
-[🌐 Live Demo](https://fredly.dev) • [📝 Blog Posts](https://fredly.dev) • [👤 About](https://fredly.dev/about)
+[🌐 Live Demo](https://blog.byfred.io) • [📝 Blog Posts](https://blog.byfred.io) • [👤 About](https://blog.byfred.io/about/)
 
 </div>
 
@@ -159,7 +159,7 @@ pnpm build
 ## 👨‍💻 Author
 
 **yoon.homme**
-- Website: [fredly.dev](https://fredly.dev)
+- Website: [blog.byfred.io](https://blog.byfred.io)
 - GitHub: [@suites](https://github.com/suites)
 - LinkedIn: [fredyoons](https://www.linkedin.com/in/fredyoons)
 - Email: woosiks.io@gmail.com
