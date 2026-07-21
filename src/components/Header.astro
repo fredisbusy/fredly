@@ -11,11 +11,7 @@ export interface Props extends HeaderProps {}
   <div class="header-inner">
     <div class="container">
       <a href="/" class="logo-link" aria-label={`${SITE_TITLE} 홈페이지로 이동`}>
-        <img 
-          src="/images/logo.svg" 
-          alt={`${SITE_TITLE} 로고`} 
-          class="logo" 
-        />
+        <span class="logo">{SITE_TITLE}</span>
       </a>
       <CategoryMenu />
     </div>
@@ -52,8 +48,12 @@ export interface Props extends HeaderProps {}
   
   .logo {
     display: block;
-    width: 140px;
-    height: auto;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
   }
   
   @media screen and (max-width: 500px) {
@@ -69,7 +69,7 @@ export interface Props extends HeaderProps {}
 
     .logo {
       margin: 0 auto;
-      width: 120px;
+      font-size: 1.75rem;
     }
   }
 </style>

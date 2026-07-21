@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌵 byfred.io
+# 🌵 by Fred
 
 **기술과 커뮤니케이션의 힘으로 세상을 바꾸는 개발자의 기술 블로그**
 
