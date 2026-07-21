@@ -1,13 +1,14 @@
 // 사이트 기본 정보
 export const SITE_TITLE = 'by Fred';
-export const SITE_DESCRIPTION = `백엔드 엔지니어의 시선으로 AI를 해석하고 기록합니다.
-대규모 시스템 설계 경험 위에 머신러닝과 LLM을 더해, 실무와 이론의 경계를 넘나드는 엔지니어링 인사이트를 나눕니다.`;
-export const SITE_DESCRIPTION_EN = `AI and engineering notes from a backend engineer's perspective.
-Practical insights connecting large-scale systems, machine learning, and LLMs.`;
+export const SITE_DESCRIPTION =
+  '백엔드 엔지니어의 시선으로 AI와 대규모 시스템을 해석하고, 실무와 이론을 잇는 엔지니어링 인사이트를 기록합니다.';
+export const SITE_DESCRIPTION_EN =
+  'AI and systems notes from a backend engineer, bridging practice and theory.';
 export const SITE_URL = 'https://blog.byfred.io';
 export const AUTHOR_NAME = 'Fred';
 export const AUTHOR_EMAIL = 'fred@byfred.io';
 export const RESUME_URL = '/about/';
+export const SEO_DESCRIPTION_MAX_LENGTH = 80;
 
 // 소셜 링크 타입 정의
 export interface SocialLinks {

@@ -2,7 +2,7 @@
 import type { CategoryLabelProps } from '@/types';
 import { getCategoryBySlug } from '@/utils/category';
 
-export interface Props extends CategoryLabelProps {}
+export type Props = CategoryLabelProps;
 
 const { category, isLink = false } = Astro.props;
 

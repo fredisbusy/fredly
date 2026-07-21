@@ -7,7 +7,7 @@ import Bio from '@/components/Bio.astro';
 import PostCard from '@/components/PostCard.astro';
 import { getCategoryBySlug, getAllCategorySlugs } from '@/utils/category';
 import { sortByDate } from '@/utils/date';
-import { getLocalizedPostList } from '@/utils/translation-map.util';
+import { getLocalizedPostList, getPostLocale } from '@/utils/translation-map.util';
 import { SITE_URL } from '@/consts';
 
 export async function getStaticPaths() {
@@ -24,6 +24,7 @@ export async function getStaticPaths() {
       props: {
         posts: categoryPosts,
         categorySlug: slug,
+        hasEnglishPosts: categoryPosts.some((post) => getPostLocale(post) === 'en'),
       },
     };
   });
@@ -32,9 +33,10 @@ export async function getStaticPaths() {
 interface Props {
   posts: CollectionEntry<'blog'>[];
   categorySlug: string;
+  hasEnglishPosts: boolean;
 }
 
-const { posts, categorySlug } = Astro.props;
+const { posts, categorySlug, hasEnglishPosts } = Astro.props;
 const categoryInfo = getCategoryBySlug(categorySlug);
 const categoryName = categoryInfo?.name || categorySlug;
 
@@ -47,7 +49,9 @@ const pageDescription = `${categoryName} 관련 포스트들을 확인해보세�
 const canonical = new URL(`/category/${categorySlug}/`, SITE_URL).toString();
 const alternates = [
   { hreflang: 'ko', href: canonical },
-  { hreflang: 'en', href: new URL(`/en/category/${categorySlug}/`, SITE_URL).toString() },
+  ...(hasEnglishPosts
+    ? [{ hreflang: 'en', href: new URL(`/en/category/${categorySlug}/`, SITE_URL).toString() }]
+    : []),
   { hreflang: 'x-default', href: canonical },
 ];
 ---

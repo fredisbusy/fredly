@@ -40,18 +40,8 @@ const readTime = Math.ceil(post.body.split(/\s+/).length / 200);
 // 설명 추출 (description이 없을 때 본문 내용 사용)
 const seoDescription = post.data.description || extractDescription(post.body);
 
-// 이미지 경로 해결을 위한 로직
-let ogImage: string | undefined = undefined;
-
-if (post.data.heroImage) {
-  // heroImage가 있으면 그것을 사용 (이미 처리된 이미지 객체일 수 있음)
-  // BlogPost에서 처리하므로 여기서는 undefined로 남겨둬도 되지만, 명시적으로 처리
-  // (BlogPost 내부 로직이 있으므로 undefined로 둠 -> BlogPost가 post.data.heroImage를 씀)
-  ogImage = undefined;
-} else {
-  // heroImage가 없으면 브랜드 기본 OGP 사용
-  ogImage = '/images/ogp-large.png';
-}
+// heroImage가 없으면 브랜드 기본 OGP 사용
+const ogImage = post.data.heroImage ? undefined : '/images/ogp-large.png';
 ---
 
 <BlogPost {...post.data} headings={headings} readTime={readTime} ogImage={ogImage} ogDescription={seoDescription}>

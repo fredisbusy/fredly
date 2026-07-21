@@ -13,7 +13,8 @@ const DISQUS_SHORTNAME = 'suitelab';
 
 <script is:inline define:vars={{ disqusShortname: DISQUS_SHORTNAME, pageUrl: url, pageIdentifier: identifier, pageTitle: title }}>
   (function() {
-    var d = document, s = d.createElement('script');
+    const d = document;
+    const s = d.createElement('script');
     s.src = 'https://' + disqusShortname + '.disqus.com/embed.js';
     s.setAttribute('data-timestamp', +new Date());
     (d.head || d.body).appendChild(s);
@@ -42,4 +43,3 @@ const DISQUS_SHORTNAME = 'suitelab';
     }
   }
 </style>
-

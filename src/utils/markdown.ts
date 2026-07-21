@@ -16,11 +16,11 @@ export function extractFirstImage(markdown: string): string | null {
     const url = match[1].split(' ')[0];
     return url;
   }
-  
+
   // HTML img 태그 지원: <img src="url" ... />
   const htmlImgRegex = /<img[^>]+src=["']([^"']+)["']/;
   const htmlMatch = markdown.match(htmlImgRegex);
-  
+
   if (htmlMatch && htmlMatch[1]) {
     return htmlMatch[1];
   }
@@ -34,10 +34,13 @@ export function extractFirstImage(markdown: string): string | null {
  * @param limit 최대 길이 (기본값: 160)
  * @returns 추출된 설명 텍스트
  */
-export function extractDescription(markdown: string, limit: number = 160): string {
+export function extractDescription(
+  markdown: string,
+  limit: number = 160,
+): string {
   if (!markdown) return '';
 
-  let text = markdown
+  const text = markdown
     // HTML 주석 제거
     .replace(/<!--[\s\S]*?-->/g, '')
     // 코드 블록 제거

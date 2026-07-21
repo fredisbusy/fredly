@@ -1,56 +1,34 @@
 import js from '@eslint/js';
-import ts from 'typescript-eslint';
-import prettier from 'eslint-plugin-prettier/recommended';
-import parser from '@typescript-eslint/parser';
-import eslintPluginTs from '@typescript-eslint/eslint-plugin';
-import eslintPluginPrettier from 'eslint-plugin-prettier';
+import prettier from 'eslint-config-prettier';
+import astro from 'eslint-plugin-astro';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-
-const jsRules = {
-  'no-console': 0,
-  'no-irregular-whitespace': 0,
-};
-
-const tsRules = {
-  '@typescript-eslint/ban-ts-comment': 0,
-  '@typescript-eslint/no-explicit-any': 0,
-  '@typescript-eslint/no-unused-vars': 0,
-  '@typescript-eslint/no-non-null-assertion': 0,
-  '@typescript-eslint/no-non-null-asserted-optional-chain': 0,
-  '@typescript-eslint/no-unused-expressions': 0,
-};
-
-const prettierRules = {
-  'prettier/prettier': 'warn',
-};
-
-export default [
-  js.configs.recommended,
-  { rules: jsRules },
-  ...ts.configs.recommended,
-  { rules: tsRules },
-  prettier,
-  { rules: prettierRules },
-  { ignores: ['node_modules', '.cache', 'public'] },
+export default tseslint.config(
   {
-    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
+    ignores: ['.astro/**', 'dist/**', 'node_modules/**', 'public/**'],
+  },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  ...astro.configs.recommended,
+  {
+    files: ['**/*.{astro,js,mjs,ts}'],
     languageOptions: {
-      parser,
-      parserOptions: {
-        project: './tsconfig.json',
-        sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.node,
       },
     },
-    plugins: {
-      '@typescript-eslint': eslintPluginTs,
-      prettier: eslintPluginPrettier,
-    },
     rules: {
-      '@typescript-eslint/interface-name-prefix': 'off',
-      '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
+      'no-console': 'off',
+      'no-irregular-whitespace': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
-      'prettier/prettier': 'error',
+      '@typescript-eslint/no-unused-expressions': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
     },
   },
-];
+  prettier,
+);

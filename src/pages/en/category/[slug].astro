@@ -14,18 +14,21 @@ export async function getStaticPaths() {
   const categorySlugs = getAllCategorySlugs();
   const posts = await getCollection('blog');
 
-  return categorySlugs.map((slug) => {
+  return categorySlugs.flatMap((slug) => {
     const categoryPosts = posts.filter(
       (post) => 'category' in post.data && post.data.category === slug
     );
+    const englishPosts = getLocalizedPostList(categoryPosts, 'en', { strict: true });
 
-    return {
+    if (englishPosts.length === 0) return [];
+
+    return [{
       params: { slug },
       props: {
-        posts: categoryPosts,
+        posts: englishPosts,
         categorySlug: slug,
       },
-    };
+    }];
   });
 }
 

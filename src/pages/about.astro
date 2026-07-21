@@ -10,7 +10,6 @@ if (!aboutPage) {
 const { Content } = await render(aboutPage);
 ---
 
-<AboutLayout>
+<AboutLayout description={aboutPage.data.description}>
   <Content />
 </AboutLayout>
-

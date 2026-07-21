@@ -20,7 +20,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
   ogDescription?: string;
 };
 
-const { title, description, pubDate, headings, readTime, ogDescription, ...otherProps } = Astro.props;
+const { title, description, pubDate, readTime, ogDescription, ...otherProps } = Astro.props;
 
 // 선택적 필드들 (우리 스타일 또는 다른 스타일 지원)
 const date = 'date' in otherProps ? otherProps.date : null;
@@ -32,6 +32,9 @@ const propOgImage = 'ogImage' in otherProps ? (otherProps.ogImage as string) : u
 const postDateValue = date || pubDate || new Date();
 const postDate = formatDate(postDateValue);
 const estimatedReadTime = readTime || 5;
+const updatedDate = 'updatedDate' in otherProps ? otherProps.updatedDate : undefined;
+const publishedTime = new Date(postDateValue).toISOString();
+const modifiedTime = updatedDate ? new Date(updatedDate).toISOString() : undefined;
 
 // 포스트 URL (canonical URL 및 SEO용)
 const rawSlug = ('slug' in otherProps ? otherProps.slug : null) || Astro.url.pathname;
@@ -68,7 +71,17 @@ if (translationKey) {
 }
 ---
 
-<Layout title={title} description={seoDescription} image={finalOgImage} canonical={postUrl} type="article" lang={locale} alternates={alternates}>
+<Layout
+  title={title}
+  description={seoDescription}
+  image={finalOgImage}
+  canonical={postUrl}
+  type="article"
+  lang={locale}
+  alternates={alternates}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+>
   <Header />
   
   <main id="main-content" class="blog-post-layout" tabindex="-1">

@@ -4,7 +4,7 @@
 
 **기술과 커뮤니케이션의 힘으로 세상을 바꾸는 개발자의 기술 블로그**
 
-[![Deploy Status](https://api.netlify.com/api/v1/badges/720440e3-bd73-49f8-8625-145e62975597/deploy-status)](https://app.netlify.com/sites/fredly-dev/deploys)
+[![Deployed on Vercel](https://img.shields.io/badge/deployed%20on-Vercel-black.svg?logo=vercel)](https://blog.byfred.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Version](https://img.shields.io/badge/version-1.0.1-brightgreen.svg)](https://github.com/suites/fredly-dev)
 [![Made with Astro](https://img.shields.io/badge/Made%20with-Astro-ff5d01.svg)](https://astro.build)
@@ -23,7 +23,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![MDX](https://img.shields.io/badge/MDX-1B1F24?style=for-the-badge&logo=mdx&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
 </div>
 
@@ -133,7 +133,7 @@ export const CATEGORIES: readonly Category[] = [
 
 ## 🚀 Deployment
 
-이 프로젝트는 Netlify에 배포되어 있습니다. 새로운 커밋이 main 브랜치에 푸시되면 자동으로 배포됩니다.
+이 프로젝트는 Vercel에 배포되어 있습니다. 새로운 커밋이 main 브랜치에 푸시되면 자동으로 배포됩니다.
 
 ### Manual Deployment
 
@@ -141,7 +141,8 @@ export const CATEGORIES: readonly Category[] = [
 # 빌드
 pnpm build
 
-# dist 폴더를 호스팅 서비스에 업로드
+# 프로덕션 배포
+pnpm dlx vercel@latest --prod
 ```
 
 ## 🤝 Contributing

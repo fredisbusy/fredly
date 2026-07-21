@@ -10,7 +10,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\""
+    "format": "prettier --write \"src/**/*.{js,mjs,ts}\" \"scripts/**/*.mjs\"",
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "verify": "pnpm lint && pnpm build && pnpm verify:seo"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.3",
@@ -24,6 +26,12 @@
     "twemoji": "^14.0.2"
   },
   "devDependencies": {
-    "netlify-purge-cloudflare-on-deploy": "^1.2.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.7.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^3.0.1",
+    "globals": "^17.7.0",
+    "prettier": "^3.9.6",
+    "typescript-eslint": "^8.65.0"
   }
 }

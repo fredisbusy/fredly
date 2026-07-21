@@ -4,9 +4,13 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE_DESCRIPTION, SITE_URL } from '@/consts';
 
+interface Props {
+  description?: string;
+}
+
 // About 페이지의 기본 메타데이터
 const title = `Introduction`;
-const description = SITE_DESCRIPTION;
+const { description = SITE_DESCRIPTION } = Astro.props;
 const canonical = new URL('/about/', SITE_URL).toString();
 ---
 

@@ -3,7 +3,7 @@ import type { HeaderProps } from '@/types';
 import { SITE_TITLE } from '@/consts';
 import CategoryMenu from './CategoryMenu.astro';
 
-export interface Props extends HeaderProps {}
+export type Props = HeaderProps;
 
 const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
 const homePath = isEnglish ? '/en/' : '/';

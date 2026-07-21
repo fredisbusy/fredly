@@ -1,5 +1,27 @@
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from '@/consts';
+import {
+  SEO_DESCRIPTION_MAX_LENGTH,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/consts';
 import type { SEOProps } from '@/types';
+
+export function normalizeSEODescription(
+  description: string,
+  maxLength: number = SEO_DESCRIPTION_MAX_LENGTH,
+): string {
+  const normalized = description.replace(/\s+/g, ' ').trim();
+  const characters = Array.from(normalized);
+
+  if (characters.length <= maxLength) return normalized;
+
+  const suffix = '...';
+  const rawExcerpt = characters.slice(0, maxLength - suffix.length).join('');
+  const wordBoundaryExcerpt = rawExcerpt.replace(/\s+\S*$/, '').trimEnd();
+  const excerpt = wordBoundaryExcerpt || rawExcerpt.trimEnd();
+
+  return `${excerpt}${suffix}`;
+}
 
 /**
  * SEO 메타데이터 생성
@@ -14,6 +36,7 @@ export function generateSEO(props: Partial<SEOProps> = {}): Required<SEOProps> {
   } = props;
 
   const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+  const fullDescription = normalizeSEODescription(description);
   const fullCanonical = canonical || SITE_URL;
   const fullImage = image
     ? image.startsWith('http')
@@ -23,7 +46,7 @@ export function generateSEO(props: Partial<SEOProps> = {}): Required<SEOProps> {
 
   return {
     title: fullTitle,
-    description,
+    description: fullDescription,
     canonical: fullCanonical,
     image: fullImage,
     type,

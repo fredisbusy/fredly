@@ -37,13 +37,7 @@ const { Content, headings } = await render(post);
 const readTime = Math.ceil(post.body.split(/\s+/).length / 200);
 const seoDescription = post.data.description || extractDescription(post.body);
 
-let ogImage: string | undefined = undefined;
-
-if (post.data.heroImage) {
-  ogImage = undefined;
-} else {
-  ogImage = '/images/ogp-large.png';
-}
+const ogImage = post.data.heroImage ? undefined : '/images/ogp-large.png';
 ---
 
 <BlogPost {...post.data} headings={headings} readTime={readTime} ogImage={ogImage} ogDescription={seoDescription}>

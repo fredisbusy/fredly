@@ -1,7 +1,7 @@
 # AGENTS.md - Developer Guide for Agents
 
 ## Project Overview
-This is a technical blog built with **Astro**, **TypeScript**, and **MDX**. It uses **pnpm** for package management and deploys to **Netlify**.
+This is a technical blog built with **Astro**, **TypeScript**, and **MDX**. It uses **pnpm** for package management and deploys to **Vercel**.
 
 ## Build & Development Commands
 - **Install**: `pnpm install`
@@ -10,12 +10,14 @@ This is a technical blog built with **Astro**, **TypeScript**, and **MDX**. It u
 - **Preview**: `pnpm preview` (Preview production build)
 - **Lint**: `pnpm lint` (ESLint)
 - **Format**: `pnpm format` (Prettier)
+- **Verify SEO**: `pnpm verify` (Lint, build, and generated SEO contract checks)
 
-> **Note on Testing**: There is no dedicated test runner (Jest/Vitest) configured. 
+> **Note on Testing**: There is no dedicated unit test runner (Jest/Vitest) configured.
 > Verification relies on:
 > 1. Static analysis (`pnpm lint`, `tsc` via build)
 > 2. `pnpm build` success
-> 3. Manual verification of the dev server
+> 3. Generated SEO contract checks (`pnpm verify:seo`)
+> 4. Manual verification of the dev server when requested
 
 ## Code Style & Conventions
 
