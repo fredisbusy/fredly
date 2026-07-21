@@ -162,7 +162,7 @@ pnpm build
 - Website: [blog.byfred.io](https://blog.byfred.io)
 - GitHub: [@suites](https://github.com/suites)
 - LinkedIn: [fredyoons](https://www.linkedin.com/in/fredyoons)
-- Email: woosiks.io@gmail.com
+- Email: fred@byfred.io
 
 ---
 

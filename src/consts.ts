@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION = `백엔드 엔지니어의 시선으로 AI를 �
 대규모 시스템 설계 경험 위에 머신러닝과 LLM을 더해, 실무와 이론의 경계를 넘나드는 엔지니어링 인사이트를 나눕니다.`;
 export const SITE_URL = 'https://blog.byfred.io';
 export const AUTHOR_NAME = 'Fred';
-export const AUTHOR_EMAIL = 'woosiks.io@gmail.com';
+export const AUTHOR_EMAIL = 'fred@byfred.io';
 export const RESUME_URL = '/about/';
 
 // 소셜 링크 타입 정의

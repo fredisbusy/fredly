@@ -3,7 +3,7 @@
   "private": true,
   "description": "A Tech blog by @yoon.homme",
   "version": "1.0.1",
-  "author": "yoon.homme <woosiks.io@gmail.com>",
+  "author": "yoon.homme <fred@byfred.io>",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
