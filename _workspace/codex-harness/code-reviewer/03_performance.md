@@ -1,7 +1,7 @@
 # Performance
 
-No material page-runtime performance issue was identified in this focused review.
+No performance regression relevant to the reported search appearance was found.
+The static Astro build succeeds, and the reported favicon issue is not caused by
+a failed or slow live response.
 
-- HTTP canonicalization uses a single hop for `http://blog.byfred.io`.
-- The old-domain HTTP path uses two redirects before reaching the new HTTPS host. This is functional but can be reduced to one path-preserving permanent redirect if the hosting layer supports it.
-- Sitemap discovery is direct from `robots.txt`.
+Core Web Vitals field data was outside this screenshot-focused review.

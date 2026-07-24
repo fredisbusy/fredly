@@ -1,10 +1,20 @@
 # Correctness
 
-## Findings
+## Resolved: favicon candidate had a format/metadata mismatch
 
-1. At audit time, the home description was 97 characters, exceeding Naver's recommended 80-character limit. The same value was used for `description`, Open Graph, and Twitter metadata.
-2. Live `https://blog.byfred.io/robots.txt` currently returns 200 `text/plain` and declares the sitemap. The screenshot's missing-file result is stale or was captured before the latest deployment.
-3. HTTP to HTTPS returns one 308 hop and then 200. This is a valid permanent canonicalization redirect, not a broken-access condition.
-4. At audit time, three empty English category pages were generated, indexed, included in the sitemap, and referenced by Korean hreflang alternates.
-5. Live sitemap contains 39 URLs and all 39 returned 200 during the review.
-6. At audit time, twenty-five of 27 post descriptions exceeded 80 characters. Twenty RSS items had empty descriptions because the RSS path did not use the HTML page's body-extraction fallback.
+`src/layouts/Layout.astro` declares `/favicon.ico` first with `sizes="any"`, but
+the file is a 128x128 PNG rather than an ICO. The live URL returns 200 and is
+crawlable, so this is a compatibility risk rather than proof of the missing
+Google favicon. The head now declares the existing 192x192 PNG directly, with
+matching type and dimensions.
+
+## Resolved: English home structured data used the Korean description
+
+Non-home pages now use page-local descriptions and types, while `WebSite`
+site-name markup is limited to the canonical root.
+
+## Resolved: `/` and `/en/` had the same search title
+
+The screenshot's second result matches `/en/`: its first post date, English bio,
+and footer are exactly the displayed snippet. The localized titles and hidden
+H1 values are now distinct and topic-specific.

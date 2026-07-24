@@ -14,7 +14,7 @@ const { description = SITE_DESCRIPTION } = Astro.props;
 const canonical = new URL('/about/', SITE_URL).toString();
 ---
 
-<Layout title={title} description={description} canonical={canonical}>
+<Layout title={title} description={description} canonical={canonical} schemaType="AboutPage">
   <Header />
   
   <main id="main-content" class="about-layout" tabindex="-1">

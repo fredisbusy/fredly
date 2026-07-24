@@ -21,13 +21,19 @@ const alternates = [
 ];
 ---
 
-<Layout title="The Gradient of Logic" description={SITE_DESCRIPTION_EN} canonical={canonical} lang="en" alternates={alternates}>
+<Layout
+  title="The Gradient of Logic — AI & Systems Engineering"
+  description={SITE_DESCRIPTION_EN}
+  canonical={canonical}
+  lang="en"
+  alternates={alternates}
+>
   <Header />
 
   <div class="content-wrapper">
     <div class="layout-content">
       <main id="main-content" class="main-wrapper" tabindex="-1">
-        <h1 class="visually-hidden">The Gradient of Logic — by Fred</h1>
+        <h1 class="visually-hidden">The Gradient of Logic — AI & Systems Engineering | by Fred</h1>
         {sortedPosts.map((post) => (
           <PostCard post={post} />
         ))}

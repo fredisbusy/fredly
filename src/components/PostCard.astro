@@ -32,7 +32,9 @@ const parsedEmoji = twemojiParse(emoji);
     <div class="post-card-emoji" set:html={parsedEmoji}></div>
     <div class="post-card-content">
       <h2>{title}</h2>
-      <FormattedDate date={date} />
+      <span data-nosnippet>
+        <FormattedDate date={date} />
+      </span>
       {category && <CategoryLabel category={category} />}
     </div>
   </a>

@@ -15,6 +15,20 @@ function read(filePath) {
   return fs.readFileSync(filePath, 'utf8');
 }
 
+function pngDimensions(filePath) {
+  const image = fs.readFileSync(filePath);
+  const pngSignature = Buffer.from([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+  ]);
+
+  if (!image.subarray(0, pngSignature.length).equals(pngSignature)) return null;
+
+  return {
+    width: image.readUInt32BE(16),
+    height: image.readUInt32BE(20),
+  };
+}
+
 function matches(source, pattern) {
   return [...source.matchAll(pattern)];
 }
@@ -78,12 +92,14 @@ const sitemapIndexPath = path.join(DIST_DIR, 'sitemap-index.xml');
 const sitemapPath = path.join(DIST_DIR, 'sitemap-0.xml');
 const robotsPath = path.join(DIST_DIR, 'robots.txt');
 const rssPath = path.join(DIST_DIR, 'rss.xml');
+const faviconPath = path.join(DIST_DIR, 'android-chrome-192x192.png');
 
 for (const requiredPath of [
   sitemapIndexPath,
   sitemapPath,
   robotsPath,
   rssPath,
+  faviconPath,
 ]) {
   if (!fs.existsSync(requiredPath)) fail(`필수 SEO 파일 누락: ${requiredPath}`);
 }
@@ -100,6 +116,7 @@ if (errors.length === 0) {
     (match) => match[1],
   );
   const sitemapSet = new Set(sitemapUrls);
+  const titleOwners = new Map();
   const htmlFiles = walk(DIST_DIR).filter((filePath) =>
     filePath.endsWith('/index.html'),
   );
@@ -165,7 +182,16 @@ if (errors.length === 0) {
     const ogImage = attribute(ogImageTags[0] || '', 'content');
     const robots = attribute(robotsTags[0] || '', 'content');
     const rssUrl = attribute(rssTags[0] || '', 'href');
+    const title = decodeHtml(titleMatches[0]?.[1] || '');
 
+    if (title) {
+      const existingTitleOwner = titleOwners.get(title);
+      if (existingTitleOwner) {
+        fail(`${pageUrl}: title이 ${existingTitleOwner}와 중복됩니다. (${title})`);
+      } else {
+        titleOwners.set(title, pageUrl);
+      }
+    }
     if (!description) fail(`${pageUrl}: description이 비어 있습니다.`);
     if (Array.from(description).length > DESCRIPTION_LIMIT) {
       fail(
@@ -185,6 +211,45 @@ if (errors.length === 0) {
       fail(`${pageUrl}: RSS discovery URL이 잘못됐습니다.`);
     if (html.includes('No posts yet.'))
       fail(`${pageUrl}: 빈 영어 카테고리 페이지입니다.`);
+    if (!html.includes('<div class="footer-inner" data-nosnippet')) {
+      fail(`${pageUrl}: footer에 data-nosnippet이 없습니다.`);
+    }
+
+    if (pageUrl === `${SITE_ORIGIN}/`) {
+      const largePngIcons = tagByAttribute(html, 'link', 'rel', 'icon').filter(
+        (tag) => {
+          const size = attribute(tag, 'sizes').match(/^(\d+)x(\d+)$/);
+          return (
+            attribute(tag, 'type') === 'image/png' &&
+            size &&
+            Number(size[1]) === Number(size[2]) &&
+            Number(size[1]) >= 48
+          );
+        },
+      );
+
+      if (largePngIcons.length === 0) {
+        fail(`${pageUrl}: 48px 이상의 정사각형 PNG favicon 선언이 없습니다.`);
+      } else {
+        const faviconHref = attribute(largePngIcons[0], 'href');
+        const faviconFile = path.join(DIST_DIR, faviconHref.replace(/^\//, ''));
+        const declaredSize = attribute(largePngIcons[0], 'sizes').match(
+          /^(\d+)x(\d+)$/,
+        );
+        const dimensions = fs.existsSync(faviconFile)
+          ? pngDimensions(faviconFile)
+          : null;
+
+        if (!dimensions) {
+          fail(`${pageUrl}: 선언된 PNG favicon 형식이 잘못됐습니다.`);
+        } else if (
+          dimensions.width !== Number(declaredSize?.[1]) ||
+          dimensions.height !== Number(declaredSize?.[2])
+        ) {
+          fail(`${pageUrl}: favicon 선언 크기와 실제 이미지 크기가 다릅니다.`);
+        }
+      }
+    }
 
     const alternateTags = tagByAttribute(
       html,
@@ -208,16 +273,35 @@ if (errors.length === 0) {
     } else {
       try {
         const schema = JSON.parse(schemaSource);
-        const expectedType = html.includes(
+        const isArticle = html.includes(
           'property="og:type" content="article"',
+        );
+        let expectedType = 'WebPage';
+
+        if (isArticle) expectedType = 'BlogPosting';
+        else if (parsedUrl.pathname === '/') expectedType = 'WebSite';
+        else if (
+          parsedUrl.pathname === '/blog/' ||
+          parsedUrl.pathname.startsWith('/category/') ||
+          parsedUrl.pathname.startsWith('/en/category/')
         )
-          ? 'BlogPosting'
-          : 'WebSite';
+          expectedType = 'CollectionPage';
+        else if (parsedUrl.pathname === '/about/') expectedType = 'AboutPage';
+
         if (schema['@type'] !== expectedType) {
           fail(`${pageUrl}: JSON-LD 타입이 ${expectedType}이 아닙니다.`);
         }
+        if (schema.description !== description) {
+          fail(`${pageUrl}: JSON-LD description과 meta description이 다릅니다.`);
+        }
         if (expectedType === 'BlogPosting' && !schema.datePublished) {
           fail(`${pageUrl}: BlogPosting datePublished가 없습니다.`);
+        }
+        if (
+          expectedType === 'WebSite' &&
+          schema.alternateName !== 'blog.byfred.io'
+        ) {
+          fail(`${pageUrl}: WebSite alternateName이 없습니다.`);
         }
       } catch {
         fail(`${pageUrl}: JSON-LD를 파싱할 수 없습니다.`);

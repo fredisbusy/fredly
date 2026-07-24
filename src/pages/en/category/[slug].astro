@@ -44,7 +44,8 @@ const categoryName = categoryInfo?.name || categorySlug;
 const sortedPosts = sortByDate(getLocalizedPostList(posts, 'en', { strict: true }));
 
 const pageTitle = `${categoryName} Category`;
-const pageDescription = `Explore posts in ${categoryName}.`;
+const pageDescription =
+  categoryInfo?.descriptionEn || `Explore practical articles about ${categoryName}.`;
 const canonical = new URL(`/en/category/${categorySlug}/`, SITE_URL).toString();
 const alternates = [
   { hreflang: 'ko', href: new URL(`/category/${categorySlug}/`, SITE_URL).toString() },
@@ -53,13 +54,21 @@ const alternates = [
 ];
 ---
 
-<Layout title={pageTitle} description={pageDescription} canonical={canonical} lang="en" alternates={alternates}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  lang="en"
+  alternates={alternates}
+  schemaType="CollectionPage"
+>
   <Header />
 
   <div class="content-wrapper">
     <div class="layout-content">
       <main id="main-content" class="main-wrapper" tabindex="-1">
         <h1 class="category-heading">{categoryName}</h1>
+        <p class="page-description">{pageDescription}</p>
 
         {sortedPosts.length > 0 ? (
           sortedPosts.map((post) => <PostCard post={post} />)

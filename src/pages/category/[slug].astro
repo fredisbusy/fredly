@@ -45,7 +45,8 @@ const sortedPosts = sortByDate(getLocalizedPostList(posts, 'ko'));
 
 // 페이지 타이틀과 설명
 const pageTitle = `${categoryName} 카테고리`;
-const pageDescription = `${categoryName} 관련 포스트들을 확인해보세요.`;
+const pageDescription =
+  categoryInfo?.description || `${categoryName} 관련 기술 글과 실무 경험을 살펴보세요.`;
 const canonical = new URL(`/category/${categorySlug}/`, SITE_URL).toString();
 const alternates = [
   { hreflang: 'ko', href: canonical },
@@ -56,7 +57,14 @@ const alternates = [
 ];
 ---
 
-<Layout title={pageTitle} description={pageDescription} canonical={canonical} lang="ko" alternates={alternates}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  lang="ko"
+  alternates={alternates}
+  schemaType="CollectionPage"
+>
   <Header />
   
   <div class="content-wrapper">
@@ -65,6 +73,7 @@ const alternates = [
         
         <!-- 카테고리 제목 (Gatsby 원본 스타일) -->
         <h1 class="category-heading">{categoryName}</h1>
+        <p class="page-description">{pageDescription}</p>
         
         <!-- 포스트 목록 -->
         {sortedPosts.length > 0 ? (

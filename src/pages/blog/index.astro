@@ -5,7 +5,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Bio from '@/components/Bio.astro';
 import PostCard from '@/components/PostCard.astro';
-import { SITE_TITLE, SITE_URL } from '@/consts';
+import { SITE_URL } from '@/consts';
 import { sortByDate } from '@/utils/date';
 
 // 모든 블로그 포스트 가져오기
@@ -14,11 +14,16 @@ const koPosts = posts.filter((post) => (post.data.locale || (post.id.includes('-
 const sortedPosts = sortByDate(koPosts);
 
 const pageTitle = '블로그';
-const pageDescription = `${SITE_TITLE}의 모든 포스트를 확인해보세요.`;
+const pageDescription = 'AI, 백엔드, 컴퓨터 과학과 개발 과정에서 얻은 인사이트를 한곳에서 살펴보세요.';
 const canonical = new URL('/blog/', SITE_URL).toString();
 ---
 
-<Layout title={pageTitle} description={pageDescription} canonical={canonical}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  schemaType="CollectionPage"
+>
   <Header />
   
   <div class="container">
@@ -27,7 +32,7 @@ const canonical = new URL('/blog/', SITE_URL).toString();
         <!-- 페이지 헤더 -->
         <div class="page-header">
           <h1 class="page-title">블로그</h1>
-          <p class="page-description">모든 포스트 ({sortedPosts.length}개)</p>
+          <p class="page-description">{pageDescription} 총 {sortedPosts.length}개의 글이 있습니다.</p>
         </div>
         
         <!-- 포스트 목록 -->

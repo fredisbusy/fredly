@@ -21,7 +21,13 @@ const alternates = [
 ];
 ---
 
-<Layout title="The Gradient of Logic" description={SITE_DESCRIPTION} canonical={canonical} lang="ko" alternates={alternates}>
+<Layout
+  title="The Gradient of Logic — AI·백엔드 엔지니어링"
+  description={SITE_DESCRIPTION}
+  canonical={canonical}
+  lang="ko"
+  alternates={alternates}
+>
   <Header />
 
   <script is:inline>
@@ -49,7 +55,7 @@ const alternates = [
   <div class="content-wrapper">
     <div class="layout-content">
       <main id="main-content" class="main-wrapper" tabindex="-1">
-        <h1 class="visually-hidden">The Gradient of Logic — by Fred</h1>
+        <h1 class="visually-hidden">The Gradient of Logic — AI·백엔드 엔지니어링 | by Fred</h1>
         {sortedPosts.map((post) => (
           <PostCard post={post} />
         ))}

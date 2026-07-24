@@ -1,7 +1,7 @@
 ---
 import type { LayoutProps } from '@/types';
 import { generateSEO } from '@/utils/seo';
-import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/consts';
+import { AUTHOR_NAME, SITE_TITLE, SITE_URL } from '@/consts';
 import '@/styles/global.css';
 
 export interface Props extends LayoutProps {
@@ -11,6 +11,7 @@ export interface Props extends LayoutProps {
   alternates?: Array<{ hreflang: string; href: string }>;
   publishedTime?: string;
   modifiedTime?: string;
+  schemaType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   alternates = [],
   publishedTime,
   modifiedTime,
+  schemaType = 'WebPage',
 } = Astro.props;
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, SITE_URL).toString();
@@ -41,6 +43,16 @@ const authorSchema = {
   '@type': 'Person',
   name: AUTHOR_NAME,
   url: new URL('/about/', SITE_URL).toString(),
+};
+
+const homeURL = new URL('/', SITE_URL).toString();
+const isHomePage = seo.canonical === homeURL;
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${homeURL}#website`,
+  name: SITE_TITLE,
+  alternateName: 'blog.byfred.io',
+  url: homeURL,
 };
 
 const schema = type === 'article'
@@ -61,14 +73,22 @@ const schema = type === 'article'
       author: authorSchema,
       publisher: authorSchema,
     }
+  : isHomePage
+    ? {
+        '@context': 'https://schema.org',
+        ...websiteSchema,
+        description: seo.description,
+        inLanguage: lang,
+        author: authorSchema,
+      }
   : {
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: SITE_TITLE,
-      url: SITE_URL,
-      description: SITE_DESCRIPTION,
+      '@type': schemaType,
+      name: seo.title,
+      url: seo.canonical,
+      description: seo.description,
       inLanguage: lang,
-      author: authorSchema,
+      isPartOf: websiteSchema,
     };
 
 const schemaJSON = JSON.stringify(schema);
@@ -104,7 +124,7 @@ const ogAlternateLocales = [...new Set(
     <meta name="naver-site-verification" content="9198ec7bc679da273ddfd64d0968f9eada5c9ffb" />
     
     <!-- Favicon - 현대적이고 포괄적인 지원 -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -144,7 +164,7 @@ const ogAlternateLocales = [...new Set(
     
     <!-- Additional Meta -->
     <meta name="robots" content={robots || 'index, follow'} />
-    <meta name="author" content="yoon.homme" />
+    <meta name="author" content={AUTHOR_NAME} />
     
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" />
